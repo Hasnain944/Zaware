@@ -1,47 +1,94 @@
-# Zaware website — Navy Sunrise
+# Zaware: Business Consultancy & Technology Group
 
-## What's in this folder
+The official website of Zaware, a technology and business consultancy group that works with clients across software development, education and training, e-commerce and AI automation, in the UK and Pakistan.
 
-| File | What it does |
-|---|---|
-| `index.html` | The homepage (styles and scripts are inside this file) |
-| `about.html` `services.html` `clients.html` `partner.html` `insights.html` `contact.html` | The inner pages (shared: `assets/style.css`, `site.js`, `net.js`, `fx.css`, `fx.js`) |
-| `contact.php` | Sends contact-form messages to your email (runs on Hostinger) |
-| `404.html` | "Page not found" page |
-| `.htaccess` | Forces HTTPS, caching, security settings (hidden file — keep it!) |
-| `robots.txt` | Lets Google index the site |
-| `assets/` | Favicon, logo and the preview image shown when the link is shared |
-| `.vscode/` | VS Code settings (not needed on the server) |
+## Pages
 
-## 1. Edit before uploading (in VS Code)
+| Page | File | What it shows |
+|---|---|---|
+| Home | `index.html` | 3D hero, services strip, ecosystem cards, services tabs, client cards, network diagram, insights, contact |
+| About | `about.html` | Who we are, values, live network diagram, how we work |
+| Services | `services.html` | Four divisions with their services |
+| Our Clients | `clients.html` | ZevIQ AI, HCA London, Inspire Click, ShadBaad Virsa, Inclick |
+| Partner With Us | `partner.html` | Who we partner with and why |
+| Insights | `insights.html` | Article topics with category filter |
+| Contact | `contact.html` | Contact form, details and FAQ |
+| 404 | `404.html` | Page not found |
 
-1. **Contact details** — in `index.html` and `contact.html`, search for `EDIT:` and change the email and phone number.
-   Also search for `info@zawaregroup.com` (appears in the footer too) and replace it.
-2. **Where form messages go** — open `contact.php` and change the two lines at the top:
-   - `TO_EMAIL` = the inbox that should receive enquiries
-   - `FROM_EMAIL` = an email on your own domain, e.g. `no-reply@yourdomain.com`
-     (create it in Hostinger → Emails first, otherwise messages may land in spam or not send).
-3. **Preview locally** — install the "Live Server" extension, right-click `index.html` → *Open with Live Server*.
-   (The contact form only sends once the site is on Hostinger, because it needs PHP.)
+## Four divisions
 
-## 2. Upload to Hostinger
+1. **Software Development**: custom LMS, SaaS platforms, AI web apps, care management software
+2. **Education & Training**: CPD-accredited healthcare courses, Care Certificate, mandatory and corporate training
+3. **E-commerce & Retail**
+4. **AI & Automation**: AI chatbots, n8n business automation, LLM and GPT integration, custom AI agents
 
-1. Log in to **hPanel** → **Websites** → your domain → **Files** → **File Manager**.
-2. Open the **`public_html`** folder. Delete the default `default.php` / `index.php` if present.
-3. Click **Upload** and upload the **zip file**, then right-click it → **Extract**.
-   The zip has no outer folder, so `index.html` lands **directly inside `public_html`** — which is exactly what Hostinger needs.
-   Delete the zip file afterwards.
-4. Turn on SSL: hPanel → **Security → SSL** → install the free SSL certificate.
-5. Visit your domain — done. Send yourself a test message from the contact form.
+## Features
 
-## Troubleshooting
+- Interactive 3D hero built with Three.js (falls back to a CSS version if WebGL is not available)
+- Live network diagram showing Zaware, its four divisions and its clients (click a client to open its website)
+- Animated logo preloader, custom cursor, smart header, word-by-word headlines and a back-to-top button with a progress ring
+- Particle background in the hero of every inner page
+- Scroll animations, 3D tilt cards and animated counters
+- Page transitions and a scroll progress bar
+- Insights page with category filter
+- Contact form with server-side sending (`contact.php`)
+- Responsive layout for phone, tablet and desktop
+- Respects "reduce motion" settings for accessibility
 
-- **Site shows "Index of /" or Hostinger's default page** → `index.html` isn't directly in `public_html`.
-- **Too many redirects** → SSL isn't active yet; activate it, or temporarily delete the 3 HTTPS lines in `.htaccess`.
-- **Form says it couldn't send** → check `FROM_EMAIL` exists in Hostinger Emails and matches your domain.
-- **Can't see `.htaccess` in File Manager** → it's a hidden file; enable *Show hidden files* in settings.
+## Brand
 
+- Name: **Zaware** (always with a lowercase "e")
+- Logo: final. Do not change `assets/logo.svg` or the logo shapes.
+- Colours come from the logo and must stay the same:
+  - Navy `#102033`
+  - Teal `#10B7A5`
+  - Orange `#F26A3D`
+- Colour rule on the network diagram: divisions (connected directly to Zaware) are teal, clients are orange.
+
+## Folder structure
+
+```
+index.html  about.html  services.html  clients.html
+partner.html  insights.html  contact.html  404.html
+contact.php          Contact form handler (needs PHP hosting)
+.htaccess            Server settings
+robots.txt
+assets/
+  style.css          Shared styles for the inner pages
+  fx.css  fx.js      Premium effects (preloader, cursor, header, headlines)
+  site.js            Shared menu, reveal, tilt and form scripts
+  net.js             Network diagram for the About page
+  logo.svg  favicon.svg  favicon-512.png  apple-touch-icon.png  og-image.png
+```
+
+The home page keeps its own styles and scripts inside `index.html`.
+
+## Running it locally
+
+1. Extract the zip.
+2. Open `index.html` in Chrome or Edge, or use the **Live Server** extension in VS Code.
+3. Keep the internet on. The fonts and the Three.js library load online.
+
+The contact form only works on a server with PHP (for example Hostinger).
+
+## Going live (Hostinger)
+
+1. Open **File Manager** and go to `public_html`.
+2. Delete the default `index.php` or `default.php`.
+3. Upload the zip and extract it so `index.html` sits directly in `public_html`.
+4. Turn on SSL.
+5. Send a test message through the contact form.
+
+## Still to fill in
+
+- **Email, phone and office address.** Search for `EDIT:` in `index.html` and `contact.html`. The email `info@zawaregroup.com` is a placeholder.
+- **Contact form emails.** Set `TO_EMAIL` and `FROM_EMAIL` in `contact.php`.
+- **Services of three clients.** ShadBaad Virsa, Inclick and Inspire Click still show earlier text and need to be confirmed with each client.
+- **Insights articles.** The three cards are sample topics. Replace them with real posts.
+- **Legal pages.** Privacy Policy, Terms and Cookie notice are not added yet.
 
 ## Notes
-- Services last updated from the ZevIQ AI website (custom LMS, SaaS, AI web apps, care management software, AI chatbots, LLM/GPT integration, n8n automation). Education and e-commerce services are still waiting for client answers.
-- Brand name is written "Zaware" with a lowercase e everywhere.
+
+- Services for ZevIQ AI come from zeviqai.co.uk, and HCA London details come from hcalondon.co.uk.
+- Do not use made-up numbers on the site. Only show figures the client confirms.
+- External libraries: Three.js r128 (cdnjs) and Google Fonts (Urbanist).
